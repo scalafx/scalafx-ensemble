@@ -27,7 +27,7 @@
 
 package scalafx.ensemble.example.web
 
-import scalafx.Includes._
+import scalafx.Includes.*
 import scalafx.ensemble.commons.EnsembleExample
 import scalafx.geometry.Insets
 import scalafx.scene.control.{Button, TextField}
