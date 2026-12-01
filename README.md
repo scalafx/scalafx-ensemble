@@ -106,12 +106,12 @@ Note that due to native dependencies in JavaFX distribution you have to build in
 For more information about SBT `install4j` task see [sbt-install4j].
 
 Discussions and Support
-----------------------
+-----------------------
 
 To post questions or send feedback about ScalaFX Ensemble or ScalaFX in general, please use ScalaFX discussion groups:
 
 * [scalafx Discussions]
-* [scalafx-ensamble Discussions]
+* [scalafx-ensemble Discussions]
 
 License
 -------
@@ -149,7 +149,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 [SBT]: https://www.scala-sbt.org/
 
 [ScalaFX]: https://www.scalafx.org
-[scalafx-ensamble Discussions]: https://github.com/scalafx/scalafx-ensemble/discussions
+[scalafx-ensemble Discussions]: https://github.com/scalafx/scalafx-ensemble/discussions
 [scalafx Discussions]: https://github.com/scalafx/scalafx/discussions
 [ScalaFX Ensemble Home Page]: https://scalafx.github.io/scalafx-ensemble/
 [Releases]: https://github.com/scalafx/scalafx-ensemble/releases
