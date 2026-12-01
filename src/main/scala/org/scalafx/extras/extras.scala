@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2011-2021, ScalaFX Project
+ * Copyright (c) 2011-2026, ScalaFX Project
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -27,9 +27,9 @@
 
 package org.scalafx
 
+import javafx.concurrent as jfxc
 import javafx.embed.swing.JFXPanel
-import javafx.{concurrent => jfxc}
-import scalafx.Includes._
+import scalafx.Includes.*
 import scalafx.application.Platform
 import scalafx.scene.Node
 import scalafx.scene.control.Alert.AlertType

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2012-2021, ScalaFX Project
+ * Copyright (c) 2012-2026, ScalaFX Project
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -28,7 +28,7 @@
 package scalafx.ensemble.commons
 
 import scalafx.ensemble.EnsembleThumbNail
-import scalafx.scene.control._
+import scalafx.scene.control.*
 
 /**
  * utility to sort the items

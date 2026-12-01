@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2012-2021, ScalaFX Project
+ * Copyright (c) 2012-2026, ScalaFX Project
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -28,7 +28,7 @@
 package scalafx.ensemble.commons
 
 import java.io.{FileNotFoundException, InputStream}
-import scala.io.{Codec, Source}
+import scala.io.Source
 import scala.util.Using
 
 /** Helper functions related to I/O. */
@@ -54,7 +54,7 @@ object IOUtils {
     */
   def loadResourceAsString(reference: Any, path: String): String =
     Using.resource(openResource(reference, path)) { in =>
-      Source.fromInputStream(in)(Codec.UTF8).mkString
+      Source.fromInputStream(in, "UTF-8").mkString
     }
 
 }
