@@ -32,7 +32,7 @@ scalacOptions ++= (
     case Some((3, _)) =>
       Seq("-explain", "-explain-types")
     case _ =>
-      Seq("-Xlint", "-explaintypes", "-Xsource:3", "-Xmigration")
+      Seq("-Xlint", "-explaintypes", "-Xsource:3")
   }
 )
 
