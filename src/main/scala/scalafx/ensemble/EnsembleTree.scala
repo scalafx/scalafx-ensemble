@@ -30,15 +30,15 @@ package scalafx.ensemble
 import javafx.scene.layout
 import scalafx.Includes.*
 import scalafx.delegate.AlignmentDelegate
-import scalafx.ensemble.commons.{ExampleInfo, PageDisplayer, SortUtils}
+import scalafx.ensemble.commons.{ExampleInfo, IOUtils, PageDisplayer, SortUtils}
 import scalafx.geometry.{Insets, Orientation}
 import scalafx.scene.control.*
 import scalafx.scene.image.{Image, ImageView}
 import scalafx.scene.layout.{Region, TilePane}
 
-import java.io.IOException
 import scala.collection.immutable
 import scala.collection.immutable.TreeMap
+import scala.util.Using
 
 /**
  * Object to load examples as Map which in turn is used
@@ -86,12 +86,9 @@ object EnsembleTree {
       val thumbs = for (leafName <- examples) yield {
         val sampleName = ExampleInfo.formatAddSpaces(leafName)
         val img = new ImageView {
-          val filePath    = ExampleInfo.thumbnailPath(leafName, groupName)
-          val inputStream = this.getClass.getResourceAsStream(filePath)
-          if (inputStream == null) {
-            throw new IOException("Unable to locate resource: " + filePath)
-          }
-          image = new Image(inputStream)
+          val filePath = ExampleInfo.thumbnailPath(leafName, groupName)
+          // Image does not close the stream, so close it after the image is loaded
+          image = Using.resource(IOUtils.openResource(this, filePath))(new Image(_))
         }
         val button = new Button(sampleName, img) {
           prefWidth = 140
