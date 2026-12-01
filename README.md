@@ -32,7 +32,7 @@ In the future, we will also provide an excitable version.
 
 To compile and run the project you only need to have:
 
-* [Java JDK] 17 or newer (JavaFX requires JVM 17+)
+* [Java JDK] 25 or newer (ScalaFX 27 and JavaFX 27 require JVM 25+)
 * [SBT] 1 or newer
 * ScalaFX Ensemble source code. All missing dependencies, including a proper version of Scala and ScalaFX, will be
   downloaded by SBT.
