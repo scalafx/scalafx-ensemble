@@ -27,7 +27,7 @@
 
 package scalafx.ensemble.example.charts
 
-import scalafx.Includes._
+import scalafx.Includes.*
 import scalafx.ensemble.commons.EnsembleExample
 import scalafx.scene.chart.{BubbleChart, NumberAxis, XYChart}
 

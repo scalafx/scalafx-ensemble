@@ -27,7 +27,7 @@
 
 package scalafx.ensemble.example.charts
 
-import javafx.scene.{chart => jfxsc}
+import javafx.scene.chart as jfxsc
 import scalafx.collections.ObservableBuffer
 import scalafx.ensemble.commons.EnsembleExample
 import scalafx.scene.chart.{BarChart, CategoryAxis, NumberAxis, XYChart}

@@ -27,7 +27,7 @@
 
 package scalafx.ensemble.example.controls
 
-import javafx.scene.control.{ToggleButton => JfxToggleBtn}
+import javafx.scene.control.ToggleButton as JfxToggleBtn
 import scalafx.ensemble.commons.EnsembleExample
 import scalafx.geometry.Insets
 import scalafx.scene.control.{Label, ToggleButton, ToggleGroup}

@@ -31,7 +31,7 @@ import scalafx.ensemble.commons.EnsembleExample
 import scalafx.geometry.Insets
 import scalafx.scene.layout.HBox
 import scalafx.scene.paint.Color
-import scalafx.scene.shape._
+import scalafx.scene.shape.*
 
 class EnsemblePath extends EnsembleExample {
 
