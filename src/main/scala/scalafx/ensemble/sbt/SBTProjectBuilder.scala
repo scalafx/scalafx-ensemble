@@ -29,9 +29,10 @@ package scalafx.ensemble.sbt
 
 import scalafx.ensemble.commons.ExampleInfo
 
-import java.io.{File, IOException}
+import java.io.{File, FileNotFoundException, IOException, InputStream}
 import java.nio.file.{Files, StandardCopyOption}
 import scala.io.Source
+import scala.util.Using
 import scala.util.control.NonFatal
 
 /** Creates SBT project for a sample code. */
@@ -110,9 +111,9 @@ object SBTProjectBuilder {
     }
 
     try {
-      val is         = this.getClass.getResourceAsStream(fileName)
-      val contentRaw = Source.fromInputStream(is).getLines().mkString("\n")
-      is.close()
+      val contentRaw = Using.resource(openResource(fileName)) { is =>
+        Source.fromInputStream(is).getLines().mkString("\n")
+      }
       val content = filter(contentRaw, filters)
       val path    = new File(projectDir, fileName).toPath
       Files.createDirectories(path.getParent)
@@ -126,15 +127,20 @@ object SBTProjectBuilder {
   /** Copy a resource that may be an image or other binary file. */
   private def copyResource(projectDir: File, fileName: String): Unit = {
     try {
-      val is   = this.getClass.getResourceAsStream(fileName)
       val dest = new File(projectDir, fileName).toPath
       Files.createDirectories(dest.getParent)
-      Files.copy(is, dest, StandardCopyOption.REPLACE_EXISTING)
-      is.close()
+      Using.resource(openResource(fileName)) { is =>
+        Files.copy(is, dest, StandardCopyOption.REPLACE_EXISTING)
+      }
     } catch {
       case NonFatal(t) =>
         throw new IOException("Error while creating SBT project. Failed to copy resource: " + fileName, t)
     }
   }
+
+  /** Open a resource relative to this object, failing with a clear message when it does not exist. */
+  private def openResource(fileName: String): InputStream =
+    Option(this.getClass.getResourceAsStream(fileName))
+      .getOrElse(throw new FileNotFoundException("Resource not found: " + fileName))
 
 }
