@@ -1,22 +1,21 @@
 ScalaFX Ensemble Sample Project
 ===============================
 
-This is a [ScalaFX](http://scalafx.org) sample project created by
-[ScalaFX Ensemble](http://jugchennai.github.com/scalafx-ensemble/)
+This is a [ScalaFX](https://www.scalafx.org) sample project created by
+[ScalaFX Ensemble](https://github.com/scalafx/scalafx-ensemble).
 
 ScalaFX Ensemble provides examples of using ScalaFX to create graphical user interfaces.
 
-This example can be compiled and run using the [Simple Build Tool](http://www.scala-sbt.org/) (SBT).
-[Intellij IDEA](http://www.jetbrains.com/idea/) can import SBT configuration file `build.sbt`.
-[Eclipse](http://www.eclipse.org) project configurations can be generated from the SBT setup.
+This example can be compiled and run using [SBT](https://www.scala-sbt.org/).
+[IntelliJ IDEA](https://www.jetbrains.com/idea/) can import the SBT configuration file `build.sbt`.
 
 
 Requirements
 ------------
 
 To compile and run the project, you only need to have
-[Java 17](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
-(version 17 or newer) and [SBT](http://www.scala-sbt.org/) (v.1.9 or newer) installed.
+[Java JDK](https://www.oracle.com/java/technologies/downloads/)
+(version 25 or newer) and [SBT](https://www.scala-sbt.org/) (v.2.1 or newer) installed.
 All missing dependencies, including proper version of Scala and ScalaFX, will be downloaded by SBT.
 
 
@@ -29,7 +28,7 @@ Compile and Run using SBT
 
 
 Import IntelliJ IDEA project configuration
---------------------------------------------
+------------------------------------------
 
 1. From IDEA select File > Open
 2. Change directory to where you saved the sample (directory containing this README file).
@@ -39,6 +38,6 @@ Import IntelliJ IDEA project configuration
 Got questions about ScalaFX?
 ----------------------------
 
-To post questions or send feedback about ScalaFX Ensamble or ScalaFX in general, please use
-[scalafx-user](https://groups.google.com/forum/?fromgroups#!forum/scalafx-users) discussion group.
-
+To post questions or send feedback about ScalaFX Ensemble or ScalaFX in general, please use
+the [scalafx-users](https://groups.google.com/g/scalafx-users) discussion group
+or ask on [StackOverflow](https://stackoverflow.com/questions/tagged/scalafx) using the `scalafx` tag.

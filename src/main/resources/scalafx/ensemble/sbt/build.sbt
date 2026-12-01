@@ -1,10 +1,10 @@
 name := "@name@"
 
-version := "1.22"
+version := "0.1.0"
 
-scalaVersion := "3.3.1"
+scalaVersion := "3.10.1"
 
-libraryDependencies += "org.scalafx" %% "scalafx" % "21.0.0-R32"
+libraryDependencies += "org.scalafx" %% "scalafx" % "27.0.0-R39"
 
 Compile / mainClass := Some("@mainClass@")
 
