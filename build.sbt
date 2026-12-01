@@ -18,6 +18,14 @@ libraryDependencies ++= Seq(
   "org.scalatest" %% "scalatest" % "3.2.20" % "test"
 )
 
+// Scala 3 compiler is used in tests to verify that code generated for examples compiles
+libraryDependencies ++= (
+  CrossVersion.partialVersion(scalaVersion.value) match {
+    case Some((3, _)) => Seq("org.scala-lang" %% "scala3-compiler" % scalaVersion.value % "test")
+    case _ => Seq.empty
+  }
+  )
+
 scalacOptions ++= Seq("-unchecked", "-deprecation")
 scalacOptions ++= (
   CrossVersion.partialVersion(scalaVersion.value) match {
@@ -39,6 +47,13 @@ shellPrompt := { state => System.getProperty("user.name") + ":" + Project.extrac
 fork := true
 
 Test / fork := true
+
+// Classpath used by tests to compile code generated for examples
+Test / javaOptions += {
+  val converter = fileConverter.value
+  val classpath = (Test / dependencyClasspath).value.map(a => converter.toPath(a.data).toFile)
+  "-Dscalafx.ensemble.test.classpath=" + classpath.mkString(java.io.File.pathSeparator)
+}
 
 // Create file used to determine available examples at runtime.
 Compile / resourceGenerators += Def.task {
