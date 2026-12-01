@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2012-2020, ScalaFX Ensemble Project
+ * Copyright (c) 2012-2020, ScalaFX Project
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -27,9 +27,9 @@
 
 package scalafx.ensemble.example.charts
 
-import javafx.scene.{chart => jfxsc, layout => jfxsl, shape => jfxss}
-import javafx.{scene => jfxs}
-import scalafx.Includes._
+import javafx.scene as jfxs
+import javafx.scene.{chart as jfxsc, layout as jfxsl, shape as jfxss}
+import scalafx.Includes.*
 import scalafx.animation.FadeTransition
 import scalafx.collections.ObservableBuffer
 import scalafx.ensemble.commons.EnsembleExample
@@ -41,7 +41,7 @@ import scalafx.scene.layout.{GridPane, Region}
 import scalafx.scene.shape.{Line, LineTo, MoveTo, Path}
 
 import scala.collection.mutable
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 import scala.language.postfixOps
 
 /**

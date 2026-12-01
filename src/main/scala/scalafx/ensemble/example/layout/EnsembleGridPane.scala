@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2012-2020, ScalaFX Ensemble Project
+ * Copyright (c) 2012-2020, ScalaFX Project
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -27,12 +27,12 @@
 
 package scalafx.ensemble.example.layout
 
-import scalafx.Includes._
+import scalafx.Includes.*
 import scalafx.ensemble.commons.EnsembleExample
 import scalafx.geometry.{HPos, Insets, Pos}
 import scalafx.scene.control.{Button, Label, Separator, TextField}
 import scalafx.scene.image.{Image, ImageView}
-import scalafx.scene.layout._
+import scalafx.scene.layout.*
 
 /**
  * An example of a GridPane layout. There is more than one approach to using a
