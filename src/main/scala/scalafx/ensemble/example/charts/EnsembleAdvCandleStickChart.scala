@@ -184,8 +184,8 @@ class EnsembleAdvCandleStickChart extends EnsembleExample {
                   val yHigh  = yAxis.displayPosition(dayValues.high)
                   val yLow   = yAxis.displayPosition(dayValues.low)
                   val candleWidth = xAxis match {
-                    case xa: jfxsc.NumberAxis => xa.displayPosition(xa.tickUnit()) * 0.90
-                    case _                    => -1
+                    case numberAxis: jfxsc.NumberAxis => numberAxis.displayPosition(numberAxis.tickUnit()) * 0.90
+                    case _ => -1
                   }
                   candle.update(yClose - yOpen, yHigh - yOpen, yLow - yOpen, candleWidth)
                   candle.updateTooltip(item.YValue().doubleValue, dayValues.close, dayValues.high, dayValues.low)
