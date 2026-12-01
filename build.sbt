@@ -7,7 +7,7 @@ version := "27.0.0-R39"
 organization := "org.scalafx"
 
 val scala2Version = "2.13.18"
-val scala3Version = "3.10.0"
+val scala3Version = "3.10.1"
 // To cross compile with Scala 2 and Scala 3
 crossScalaVersions := Seq(scala3Version, scala2Version)
 scalaVersion       := scala3Version
