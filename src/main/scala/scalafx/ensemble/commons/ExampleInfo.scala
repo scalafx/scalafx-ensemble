@@ -89,8 +89,8 @@ object ExampleInfo {
     // Append copyright, package, and required imports
     source = "" +
       "/*\n" +
-      " * Copyright (c) 2012-2021 ScalaFX Project\n" +
-      " * All right reserved.\n" +
+      " * Copyright (c) 2012-2026, ScalaFX Project\n" +
+      " * All rights reserved.\n" +
       " */\n" +
       (if (originalPackageName.nonEmpty) "package " + originalPackageName + "\n" else "") +
       "\n" +

@@ -115,6 +115,7 @@ class ExampleInfoTest extends AnyFlatSpec with should.Matchers {
     val converted = ExampleInfo.convertSourceCode(load("controls/EnsembleButton.scala"))
 
     converted should startWith("/*\n * Copyright (c)")
+    converted should include(" * All rights reserved.\n */\n")
     converted should not include "Redistribution and use in source and binary forms"
   }
 
