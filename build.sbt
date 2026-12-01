@@ -18,8 +18,6 @@ libraryDependencies ++= Seq(
   "org.scalatest" %% "scalatest" % "3.2.20" % "test"
 )
 
-resolvers += Resolver.sonatypeCentralSnapshots
-
 scalacOptions ++= Seq("-unchecked", "-deprecation")
 scalacOptions ++= (
   CrossVersion.partialVersion(scalaVersion.value) match {
