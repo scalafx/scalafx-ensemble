@@ -6,15 +6,14 @@ ScalaFX Ensemble
 ScalaFX Ensemble provides a gallery of over 60 sample applications illustrating how
 [ScalaFX] can be used for creation of user interfaces controls, charts, graphics, media and web views.
 
-![ScalaFX Ensemble Application - Demo navigation](http://scalafx.github.io/scalafx-ensemble/images/ScalaFX_Ensemble-grid-50p.png)
+![ScalaFX Ensemble Application - Demo navigation](https://scalafx.github.io/scalafx-ensemble/images/ScalaFX_Ensemble-grid-50p.png)
 
-![ScalaFX Ensemble Application - Demo tab](http://scalafx.github.io/scalafx-ensemble/images/ScalaFX_Ensemble-demo-50p.png)
-![ScalaFX Ensemble Application - Demo source](http://scalafx.github.io/scalafx-ensemble/images/ScalaFX_Ensemble-source-50p.png)
+![ScalaFX Ensemble Application - Demo tab](https://scalafx.github.io/scalafx-ensemble/images/ScalaFX_Ensemble-demo-50p.png)
+![ScalaFX Ensemble Application - Demo source](https://scalafx.github.io/scalafx-ensemble/images/ScalaFX_Ensemble-source-50p.png)
 
 Each example can be executed within the ScalaFX Ensemble application, its source code can be easily seen there too.
 Example can be saved, from within ScalaFX Ensemble application, as a stand-alone [SBT] project. [IntelliJ IDEA] can load
-SBT projects if you have IntelliJ's Scala plugin installed. SBT projects can be converted to [Eclipse] projects
-using [sbteclipse] plugin.
+SBT projects if you have IntelliJ's Scala plugin installed.
 
 ScalaFX Ensemble can be used by ScalaFX beginners as a set of examples and by more experienced users as a visual
 reference. Larger size screenshots and information about changes can be found on the
@@ -26,14 +25,13 @@ How to run ScalaFX Ensemble
 ---------------------------
 
 ScalaFX Ensemble can be easily run from the source code, instructions are provided below.
-In the future, we will also provide an excitable version.
 
 ### Requirements ###
 
 To compile and run the project you only need to have:
 
 * [Java JDK] 25 or newer (ScalaFX 27 and JavaFX 27 require JVM 25+)
-* [SBT] 1 or newer
+* [SBT] 2.1 or newer
 * ScalaFX Ensemble source code. All missing dependencies, including a proper version of Scala and ScalaFX, will be
   downloaded by SBT.
 
@@ -67,19 +65,19 @@ To run the saved example, assuming that you have [SBT] and JDK installed:
 
 1. From a command line prompt navigate to the directory you saved the example
 2. At command line type: `sbt run`. This will download necessary dependencies, build, and run the example.
- 
 
-### Compile and Run using Intellij IDEA ###
+### Compile and Run using IntelliJ IDEA ###
 
 [IntelliJ IDEA] with Scala plugin can import project settings from an SBT configuration. Simply
-select `File > Import Project...` and point to location of the ScalaFX Ensemble `build.sbt`.
+select `File > Open...`, point to the ScalaFX Ensemble `build.sbt`, and open it as a project.
 
 Ensemble requires some resources to be generated from the sources to run. The best way to run it is by defining an SBT
 task in Run Configuration:
+
 1. Select "Run" > "Edit Configurations"
-2. Clock on "+" and then on "SBT task"
+2. Click on "+" and then on "sbt Task"
 3. Give it a name "Ensemble"
-3. In "Task" field type "run" and click OK
+4. In "Tasks" field type "run" and click OK
 
 Stand-Alone Application
 -----------------------
@@ -107,22 +105,18 @@ Note that due to native dependencies in JavaFX distribution you have to build in
 
 For more information about SBT `install4j` task see [sbt-install4j].
 
-Mailing list
-------------
+Discussions and Support
+----------------------
 
 To post questions or send feedback about ScalaFX Ensemble or ScalaFX in general, please use ScalaFX discussion groups:
 
-* [scalafx-user] - for users of ScalaFX
-
-* [scalafx-dev] - for ScalaFX contributors/committers
-
-* [ScalaFX on StackOverflow](https://stackoverflow.com/questions/tagged/scalafx) 
-
+* [scalafx Discussions]
+* [scalafx-ensamble Discussions]
 
 License
 -------
 
-Copyright (c) 2012-2023, ScalaFX Project
+Copyright (c) 2012-2026, ScalaFX Project
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -147,18 +141,15 @@ AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-[Apache2]: https://www.apache.org/licenses/LICENSE-2.0.html
-[Eclipse]: http://www.eclipse.org/
 [install4j]: https://www.ej-technologies.com/install4j
-[IntelliJ IDEA]: http://www.jetbrains.com/idea/
-[Java JDK]: http://www.oracle.com/technetwork/java/javase/downloads/index.html
-[JavaFX Ensemble]: http://www.oracle.com/technetwork/java/javafx/samples/index.html
+[IntelliJ IDEA]: https://www.jetbrains.com/idea/
+[Java JDK]: https://www.oracle.com/java/technologies/downloads/
+[JavaFX Ensemble]: https://github.com/openjdk/jfx/tree/master/apps/samples/Ensemble8
 [sbt-install4j]: https://github.com/jpsacha/sbt-install4j
-[sbteclipse]: https://github.com/sbt/sbteclipse
-[SBT]: http://www.scala-sbt.org/
+[SBT]: https://www.scala-sbt.org/
 
-[ScalaFX]: http://scalafx.org
-[scalafx-dev]: https://groups.google.com/forum/?fromgroups#!forum/scalafx-dev
-[scalafx-user]: https://groups.google.com/forum/?fromgroups#!forum/scalafx-users
-[ScalaFX Ensemble Home Page]: http://scalafx.github.io/scalafx-ensemble/
+[ScalaFX]: https://www.scalafx.org
+[scalafx-ensamble Discussions]: https://github.com/scalafx/scalafx-ensemble/discussions
+[scalafx Discussions]: https://github.com/scalafx/scalafx/discussions
+[ScalaFX Ensemble Home Page]: https://scalafx.github.io/scalafx-ensemble/
 [Releases]: https://github.com/scalafx/scalafx-ensemble/releases
