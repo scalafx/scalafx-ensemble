@@ -27,20 +27,34 @@
 
 package scalafx.ensemble.commons
 
-import scala.io.Source
+import java.io.{FileNotFoundException, InputStream}
+import scala.io.{Codec, Source}
+import scala.util.Using
 
 /** Helper functions related to I/O. */
 object IOUtils {
 
   /**
-   * Load a resource as a string.
+    * Open a resource as a stream. The caller is responsible for closing it.
    *
    * @param reference using class loader of the `reference` object to load the resource
-   * @param path to the resource, relative to the reference, or absolute of it starts with `/`
+    * @param path     to the resource, relative to the reference, or absolute if it starts with `/`
+    * @throws FileNotFoundException if the resource does not exist
    */
-  def loadResourceAsString(reference: Any, path: String): String = {
-    val in = reference.getClass.getResourceAsStream(path)
-    Source.fromInputStream(in).mkString
-  }
+  def openResource(reference: Any, path: String): InputStream =
+    Option(reference.getClass.getResourceAsStream(path))
+      .getOrElse(throw new FileNotFoundException("Resource not found: " + path))
+
+  /**
+    * Load a UTF-8 text resource as a string.
+    *
+    * @param reference using class loader of the `reference` object to load the resource
+    * @param path      to the resource, relative to the reference, or absolute if it starts with `/`
+    * @throws FileNotFoundException if the resource does not exist
+    */
+  def loadResourceAsString(reference: Any, path: String): String =
+    Using.resource(openResource(reference, path)) { in =>
+      Source.fromInputStream(in)(Codec.UTF8).mkString
+    }
 
 }

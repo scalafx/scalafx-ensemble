@@ -27,11 +27,11 @@
 
 package scalafx.ensemble.sbt
 
-import scalafx.ensemble.commons.ExampleInfo
+import scalafx.ensemble.commons.{ExampleInfo, IOUtils}
 
-import java.io.{File, FileNotFoundException, IOException, InputStream}
+import java.io.{File, IOException}
+import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, StandardCopyOption}
-import scala.io.Source
 import scala.util.Using
 import scala.util.control.NonFatal
 
@@ -62,14 +62,11 @@ object SBTProjectBuilder {
    */
   def createSampleProject(projectDir: File, sampleInfo: ExampleInfo): Unit = {
 
-    // extract project name
-    val projectName = {
-      val path = {
-        val p = projectDir.toURI.toString
-        if (p.last == '/') p.dropRight(1) else p
-      }
-      path.substring(path.lastIndexOf('/') + 1)
-    }
+    // Project name is the name of the project directory
+    val projectName = Option(projectDir.getAbsoluteFile.toPath.normalize.getFileName)
+      .map(_.toString)
+      .filter(_.nonEmpty)
+      .getOrElse("sample")
 
     // Create project directory
     Files.createDirectories(projectDir.toPath)
@@ -79,7 +76,7 @@ object SBTProjectBuilder {
     // Write sample Scala code
     val samplePath = new File(projectDir, sampleSubDir + "/" + sampleInfo.classSimpleName + ".scala").toPath
     Files.createDirectories(samplePath.getParent)
-    Files.write(samplePath, sampleInfo.sourceCode.getBytes)
+    Files.write(samplePath, sampleInfo.sourceCode.getBytes(StandardCharsets.UTF_8))
 
     // Copy resources, if used by the sample.
     sampleInfo.resources.foreach(resource => copyResource(new File(projectDir, resourceSubDir), resource))
@@ -89,15 +86,20 @@ object SBTProjectBuilder {
       projectDir,
       "build.sbt",
       filters =
-        List("@name@" -> projectName, "@mainClass@" -> (sampleInfo.packageName + "." + sampleInfo.classSimpleName))
+        List(
+          "@name@" -> escapeStringLiteral(projectName),
+          "@mainClass@" -> (sampleInfo.packageName + "." + sampleInfo.classSimpleName)
+        )
     )
     copyText(projectDir, "project/build.properties")
     copyText(projectDir, "README.md")
   }
 
   /**
-   * Copy text resource from the classpath relative to this object to a `projectDir`.
-   * Line ending will be changed to platform specific.
+    * Copy UTF-8 text resource from the classpath relative to this object to a `projectDir`.
+    * Line endings are written as `\n`.
+    *
+    * @param filters pairs of placeholder text and its replacement, both used literally
    */
   private def copyText(projectDir: File, fileName: String, filters: List[(String, String)] = Nil): Unit = {
 
@@ -106,18 +108,16 @@ object SBTProjectBuilder {
     def filter(string: String, filters: List[(String, String)]): String = {
       filters match {
         case Nil       => string
-        case f :: tail => filter(string.replaceAll(f._1, f._2), tail)
+        case f :: tail => filter(string.replace(f._1, f._2), tail)
       }
     }
 
     try {
-      val contentRaw = Using.resource(openResource(fileName)) { is =>
-        Source.fromInputStream(is).getLines().mkString("\n")
-      }
+      val contentRaw = IOUtils.loadResourceAsString(this, fileName).replace("\r\n", "\n")
       val content = filter(contentRaw, filters)
       val path    = new File(projectDir, fileName).toPath
       Files.createDirectories(path.getParent)
-      Files.write(path, content.getBytes)
+      Files.write(path, content.getBytes(StandardCharsets.UTF_8))
     } catch {
       case NonFatal(t) =>
         throw new IOException("Error while creating SBT project. Failed to copy text file: " + fileName, t)
@@ -129,7 +129,7 @@ object SBTProjectBuilder {
     try {
       val dest = new File(projectDir, fileName).toPath
       Files.createDirectories(dest.getParent)
-      Using.resource(openResource(fileName)) { is =>
+      Using.resource(IOUtils.openResource(this, fileName)) { is =>
         Files.copy(is, dest, StandardCopyOption.REPLACE_EXISTING)
       }
     } catch {
@@ -138,9 +138,8 @@ object SBTProjectBuilder {
     }
   }
 
-  /** Open a resource relative to this object, failing with a clear message when it does not exist. */
-  private def openResource(fileName: String): InputStream =
-    Option(this.getClass.getResourceAsStream(fileName))
-      .getOrElse(throw new FileNotFoundException("Resource not found: " + fileName))
+  /** Escape text so it can be placed inside a double-quoted Scala string literal. */
+  private[sbt] def escapeStringLiteral(text: String): String =
+    text.replace("\\", "\\\\").replace("\"", "\\\"")
 
 }

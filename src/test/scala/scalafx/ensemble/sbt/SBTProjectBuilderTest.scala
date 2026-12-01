@@ -85,7 +85,33 @@ class SBTProjectBuilderTest extends AnyFlatSpec with should.Matchers with Before
     buildSbt should not include "@mainClass@"
   }
 
-  it should "use ScalaFX and Scala versions in build.sbt" in {
+  it should "use the directory name, not URI encoded, as project name" in {
+    val (projectDir, _) = createProject("My Démo", "Button", "Controls")
+
+    read(new File(projectDir, "build.sbt")) should include("""name := "My Démo"""")
+  }
+
+  it should "use project names with `$` literally" in {
+    val (projectDir, _) = createProject("my$1demo", "Button", "Controls")
+
+    read(new File(projectDir, "build.sbt")) should include("""name := "my$1demo"""")
+  }
+
+  it should "escape quotes and backslashes in project name" in {
+    // Not valid file name characters on Windows
+    assume(File.separatorChar == '/')
+
+    val (projectDir, _) = createProject("""my "quoted" \ demo""", "Button", "Controls")
+
+    read(new File(projectDir, "build.sbt")) should include("""name := "my \"quoted\" \\ demo"""")
+  }
+
+  "SBTProjectBuilder.escapeStringLiteral" should "escape quotes and backslashes" in {
+    SBTProjectBuilder.escapeStringLiteral("""a"b\c""") should be("""a\"b\\c""")
+    SBTProjectBuilder.escapeStringLiteral("plain $1") should be("plain $1")
+  }
+
+  "SBTProjectBuilder" should "use ScalaFX and Scala versions in build.sbt" in {
     val (projectDir, _) = createProject("versions", "Button", "Controls")
 
     val buildSbt = read(new File(projectDir, "build.sbt"))
