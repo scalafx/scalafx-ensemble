@@ -111,12 +111,36 @@ class ExampleInfoTest extends AnyFlatSpec with should.Matchers {
     stageHeader should include("\n      width = 400\n")
   }
 
-  it should "replace the Ensemble license header with a short copyright notice" in {
-    val converted = ExampleInfo.convertSourceCode(load("controls/EnsembleButton.scala"))
+  it should "keep the license header of the original source" in {
+    val sourceRaw = load("controls/EnsembleButton.scala")
+    val header = sourceRaw.substring(0, sourceRaw.indexOf("*/") + 2)
 
-    converted should startWith("/*\n * Copyright (c)")
-    converted should include(" * All rights reserved.\n */\n")
-    converted should not include "Redistribution and use in source and binary forms"
+    val converted = ExampleInfo.convertSourceCode(sourceRaw)
+
+    header should include("Copyright (c)")
+    header should include("Redistribution and use in source and binary forms")
+    converted should startWith(header + "\npackage scalafx.ensemble.example.controls\n")
+  }
+
+  it should "use a short copyright notice when the source has no license header" in {
+    val sourceRaw =
+      """package a.b
+        |
+        |import scalafx.ensemble.commons.EnsembleExample
+        |import scalafx.scene.layout.VBox
+        |
+        |/** A comment that is not a license header. */
+        |class EnsembleFoo extends EnsembleExample {
+        |  def getContent: VBox = new VBox {
+        |  }
+        |}
+        |""".stripMargin
+
+    val converted = ExampleInfo.convertSourceCode(sourceRaw)
+
+    converted should startWith(ExampleInfo.defaultLicenseHeader + "\npackage a.b\n")
+    converted should include("/** A comment that is not a license header. */")
+    converted should include("object FooSample extends JFXApp3 {")
   }
 
   it should "keep resource annotations, so resources can be copied to the generated project" in {

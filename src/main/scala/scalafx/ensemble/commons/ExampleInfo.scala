@@ -69,12 +69,28 @@ object ExampleInfo {
       .getOrElse("")
   }
 
+  /** Header used for generated code when the original source does not start with a license header. */
+  private[commons] val defaultLicenseHeader: String =
+    "/*\n" +
+      " * Copyright (c) 2012-2026, ScalaFX Project\n" +
+      " * All rights reserved.\n" +
+      " */"
+
   private[commons] def convertSourceCode(sourceRaw: String): String = {
     // Collect metadata from comments
     val stageProperties = extractStageProperties(sourceRaw)
 
-    // Remove initial comment
-    var source = sourceRaw.replaceFirst("""(?s)/\*(.*?)\*/""", "")
+    // Keep the license header of the original source, its conditions require it to be retained with the code.
+    // Use a short notice if the source does not start with one.
+    val leadingCommentPattern = """(?s)\A\s*(/\*.*?\*/)""".r
+    val licenseHeader = leadingCommentPattern
+      .findFirstMatchIn(sourceRaw)
+      .map(_.group(1))
+      .filter(_.contains("Copyright"))
+      .getOrElse(defaultLicenseHeader)
+
+    // Remove initial comment, it is added back, as `licenseHeader`, when the code is assembled below
+    var source = leadingCommentPattern.replaceFirstIn(sourceRaw, "")
 
     // Remove package statement, for a time being, so it is easier to prepend to the source code
     val originalPackageName = extractPackageName(source)
@@ -88,10 +104,7 @@ object ExampleInfo {
 
     // Append copyright, package, and required imports
     source = "" +
-      "/*\n" +
-      " * Copyright (c) 2012-2026, ScalaFX Project\n" +
-      " * All rights reserved.\n" +
-      " */\n" +
+      licenseHeader + "\n" +
       (if (originalPackageName.nonEmpty) "package " + originalPackageName + "\n" else "") +
       "\n" +
       "import scalafx.application.JFXApp3\n" +
