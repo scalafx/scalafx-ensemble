@@ -39,6 +39,7 @@ import scalafx.scene.web.WebView
 import scalafx.stage.DirectoryChooser
 
 import java.util.Locale
+import scala.util.control.NonFatal
 
 /**
  * populates the tabbed content by loading
@@ -150,7 +151,7 @@ object ContentFactory {
                   case _ =>
                 }
               } catch {
-                case t: Throwable =>
+                case NonFatal(t) =>
                   // FIXME: test casting
                   t.printStackTrace()
                   val window = thisButton.scene().window()
@@ -173,7 +174,7 @@ object ContentFactory {
                 content.putHtml(htmlSource)
                 Clipboard.systemClipboard.setContent(content)
               } catch {
-                case t: Throwable =>
+                case NonFatal(t) =>
                   val window = thisButton.scene().window()
                   showException(
                     title = thisButton.text(),

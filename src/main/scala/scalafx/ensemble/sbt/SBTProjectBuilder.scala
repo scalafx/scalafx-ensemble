@@ -32,6 +32,7 @@ import scalafx.ensemble.commons.ExampleInfo
 import java.io.{File, IOException}
 import java.nio.file.{Files, StandardCopyOption}
 import scala.io.Source
+import scala.util.control.NonFatal
 
 /** Creates SBT project for a sample code. */
 object SBTProjectBuilder {
@@ -117,7 +118,7 @@ object SBTProjectBuilder {
       Files.createDirectories(path.getParent)
       Files.write(path, content.getBytes)
     } catch {
-      case t: Throwable =>
+      case NonFatal(t) =>
         throw new IOException("Error while creating SBT project. Failed to copy text file: " + fileName, t)
     }
   }
@@ -131,7 +132,7 @@ object SBTProjectBuilder {
       Files.copy(is, dest, StandardCopyOption.REPLACE_EXISTING)
       is.close()
     } catch {
-      case t: Throwable =>
+      case NonFatal(t) =>
         throw new IOException("Error while creating SBT project. Failed to copy resource: " + fileName, t)
     }
   }
