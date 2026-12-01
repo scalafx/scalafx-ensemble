@@ -114,7 +114,7 @@ object ExampleInfo {
       "  override def start(): Unit = \n" +
       "    stage = new JFXApp3.PrimaryStage {\n" +
       "      title = \"" + formatAddSpaces(extractSampleName(sourceRaw)) + " Example\"\n" +
-      (if (stageProperties.isEmpty) "" else stageProperties.mkString("    ", "\n    ", "\n")) +
+      (if (stageProperties.isEmpty) "" else stageProperties.mkString("      ", "\n      ", "\n")) +
       "      scene = new Scene {\n" +
       "        root ="
 
@@ -173,7 +173,7 @@ object ExampleInfo {
 /** Creates stand alone example source code. */
 class ExampleInfo(exampleName: String, exampleGroupName: String) {
 
-  import ExampleInfo._
+  import ExampleInfo.*
 
   /** Source code for the sample. */
   lazy val sourceCode: String = loadAndConvertSourceCode(sourcecodePath(exampleName, exampleGroupName))
