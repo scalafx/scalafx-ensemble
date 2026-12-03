@@ -27,11 +27,15 @@
 
 package scalafx.ensemble.commons
 
+import javafx.scene.text as jfxst
 import scalafx.ensemble.commons.ScalaSyntax.{Kind, Token}
 import scalafx.incubator.scene.control.richtext.model.{CodeTextModel, RichParagraph, StyleAttributeMap}
 import scalafx.incubator.scene.control.richtext.{CodeArea, SyntaxDecorator}
 import scalafx.scene.paint.Color
 import scalafx.scene.text.Font
+
+import scala.util.Using
+import scala.util.control.NonFatal
 
 /**
  * Read-only view of Scala source code with syntax highlighting.
@@ -41,12 +45,36 @@ import scalafx.scene.text.Font
  */
 object SourceCodeView {
 
+  private[commons] val fontSize = 12
+
+  /**
+    * Font family for the code: JetBrains Mono, bundled with the application, see `fonts/OFL.txt` for its license.
+    * Regular and italic variants are loaded once, italic is used for comments.
+    * Falls back to the logical `Monospaced` font if the bundled font cannot be loaded.
+    */
+  private[commons] lazy val fontFamily: String = {
+    val fontsDir = "/scalafx/ensemble/fonts/"
+
+    // JavaFX API is used, since it returns `null` when font cannot be loaded
+    def load(fileName: String): Option[jfxst.Font] =
+      try Using.resource(IOUtils.openResource(this, fontsDir + fileName))(in => Option(jfxst.Font.loadFont(in, fontSize)))
+      catch {
+        case NonFatal(t) =>
+          System.err.println(s"Failed to load font $fileName: $t")
+          None
+      }
+
+    val regular = load("JetBrainsMono-Regular.ttf")
+    load("JetBrainsMono-Italic.ttf")
+    regular.map(_.getFamily).getOrElse("Monospaced")
+  }
+
   def create(sourceCode: String): CodeArea = new CodeArea {
     syntaxDecorator = ScalaSyntaxDecorator()
     text = sourceCode
     editable = false
     lineNumbersEnabled = true
-    font = Font("Monospaced", 12)
+    font = Font(fontFamily, fontSize)
   }
 }
 
@@ -80,11 +108,18 @@ object ScalaSyntaxDecorator {
     SyntaxDecorator(createParagraph, onChange = _ => valid = false)
   }
 
-  private def textColor(color: String, italic: Boolean = false): StyleAttributeMap =
-    StyleAttributeMap.builder().setTextColor(Color.web(color)).setItalic(italic).build()
+  private def textColor(color: String): StyleAttributeMap =
+    StyleAttributeMap.builder().setTextColor(Color.web(color)).build()
 
   // Colors of the IntelliJ Light editor color scheme
-  private val commentStyle    = textColor("#8C8C8C", italic = true)
+  // Font style alone resolves to the default `System` font, so the font family and size have to be set too
+  private val commentStyle = StyleAttributeMap
+    .builder()
+    .setTextColor(Color.web("#8C8C8C"))
+    .setItalic(true)
+    .setFontFamily(SourceCodeView.fontFamily)
+    .setFontSize(SourceCodeView.fontSize)
+    .build()
   private val stringStyle     = textColor("#067D17")
   private val numberStyle     = textColor("#1750EB")
   private val annotationStyle = textColor("#9E880D")

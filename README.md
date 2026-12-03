@@ -141,10 +141,17 @@ AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+### Bundled Font
+
+Source code is displayed using the [JetBrains Mono] font, bundled in `src/main/resources/scalafx/ensemble/fonts`.
+It is licensed under the SIL Open Font License, Version 1.1, see
+[OFL.txt](src/main/resources/scalafx/ensemble/fonts/OFL.txt).
+
 [install4j]: https://www.ej-technologies.com/install4j
 [IntelliJ IDEA]: https://www.jetbrains.com/idea/
 [Java JDK]: https://www.oracle.com/java/technologies/downloads/
 [JavaFX Ensemble]: https://github.com/openjdk/jfx/tree/master/apps/samples/Ensemble8
+[JetBrains Mono]: https://www.jetbrains.com/lp/mono/
 [sbt-install4j]: https://github.com/jpsacha/sbt-install4j
 [SBT]: https://www.scala-sbt.org/
 
