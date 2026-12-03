@@ -4,7 +4,7 @@ version := "0.1.0"
 
 scalaVersion := "3.10.1"
 
-libraryDependencies += "org.scalafx" %% "scalafx" % "27.0.0-R39"
+libraryDependencies += "org.scalafx" %% "scalafx" % "27.0.0-R40-SNAPSHOT"
 
 Compile / mainClass := Some("@mainClass@")
 

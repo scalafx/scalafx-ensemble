@@ -29,16 +29,13 @@ package scalafx.ensemble.commons
 
 import org.scalafx.extras.showException
 import scalafx.Includes.*
-import scalafx.ensemble.commons.IOUtils.*
 import scalafx.ensemble.sbt.SBTProjectBuilder
 import scalafx.scene.Node
 import scalafx.scene.control.{Button, Label, ScrollPane, ToolBar}
 import scalafx.scene.input.{Clipboard, ClipboardContent}
 import scalafx.scene.layout.{BorderPane, Priority, StackPane, VBox}
-import scalafx.scene.web.WebView
 import scalafx.stage.DirectoryChooser
 
-import java.util.Locale
 import scala.util.control.NonFatal
 
 /**
@@ -83,49 +80,7 @@ object ContentFactory {
 
   def createSrcContent(exampleName: String, exampleGroupName: String): Node = {
 
-    // Load syntax highlighter
-    val shCoreJs         = loadResourceAsString(this, "/scalafx/ensemble/syntaxhighlighter/shCore.js") + ";"
-    val shBrushScala     = loadResourceAsString(this, "/scalafx/ensemble/syntaxhighlighter/shBrushScala.js")
-    val shCoreDefaultCss = loadResourceAsString(this, "/scalafx/ensemble/syntaxhighlighter/shCoreDefault.css")
-
     val exampleInfo = new ExampleInfo(exampleName, exampleGroupName)
-
-    // Create HTML, for now do not embed SyntaxHighlighter scripts to avoid issues with auto-escaping,
-    // just put placeholders @@...@@
-    val codeFont = if (isMac) "Ayuthaya" else "monospace"
-    val html =
-      <html>
-        <head>
-          <script type="text/javascript">
-            @@shCoreJs@@
-            @@shBrushScala@@
-          </script>
-          <style>
-            @@shCoreDefaultCss@@
-            .syntaxhighlighter {{
-            overflow: visible;
-            font: 12px
-            {codeFont}
-            !important; line-height: 150% !important;
-            }}
-            code {{ font: 12px
-            {codeFont}
-            !important; line-height: 150% !important; }}
-          </style>
-        </head>
-        <body>
-          <pre class="brush: scala;gutter: false;toolbar: false;">
-            {"\n" + exampleInfo.sourceCode}
-          </pre>
-          <script type="text/javascript">SyntaxHighlighter.all();</script>
-        </body>
-      </html>
-
-    // Inject SyntaxHighlighter scripts
-    val htmlSource = html.mkString.replace("@@shCoreJs@@", shCoreJs).replace("@@shBrushScala@@", shBrushScala).replace(
-      "@@shCoreDefaultCss@@",
-      shCoreDefaultCss
-    )
 
     // Border pane is sufficient to handle the content
     val borderPane = new BorderPane() {
@@ -171,7 +126,6 @@ object ContentFactory {
               try {
                 val content = new ClipboardContent()
                 content.putString(exampleInfo.sourceCode)
-                content.putHtml(htmlSource)
                 Clipboard.systemClipboard.setContent(content)
               } catch {
                 case NonFatal(t) =>
@@ -186,20 +140,11 @@ object ContentFactory {
           }
         )
       }
-      // Load source through webview
-      center = new WebView() {
-        contextMenuEnabled = false
-        prefWidth = 300
-        this.engine.loadContent(htmlSource)
-      }
+      // Source code view uses JavaFX incubator control `CodeArea`, wrapped by `scalafx-incubator`
+      center = SourceCodeView.create(exampleInfo.sourceCode)
     }
 
     borderPane
-  }
-
-  def isMac: Boolean = {
-    val os = System.getProperty("os.name").toLowerCase(Locale.US)
-    os.indexOf("mac") >= 0
   }
 
 }

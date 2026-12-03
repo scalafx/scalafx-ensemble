@@ -80,13 +80,24 @@ class GeneratedExamplesCompileTest extends AnyFlatSpec with should.Matchers with
       .filter(_.nonEmpty)
       .map(new File(_))
 
+  /**
+   * ScalaFX version of a jar, if it is the ScalaFX jar.
+   * Jars from Maven repositories include version in the name, `scalafx_3-<version>.jar`.
+   * Jars published locally, to Ivy repository, do not, the path is `scalafx_3/<version>/jars/scalafx_3.jar`.
+   */
+  private def scalafxVersion(jar: File): Option[String] = jar.getName match {
+    case s"scalafx_3-$version.jar" => Some(version)
+    case "scalafx_3.jar"           => Option(jar.getParentFile).flatMap(d => Option(d.getParentFile)).map(_.getName)
+    case _                         => None
+  }
+
   /** Dependencies of a generated project: Scala library, ScalaFX, and JavaFX. */
   private lazy val generatedProjectClasspath: Seq[File] =
     testClasspath.filter { f =>
       val name = f.getName
       name.startsWith("scala-library-") ||
       name.startsWith("scala3-library_3-") ||
-      name.startsWith("scalafx_3-") ||
+      scalafxVersion(f).nonEmpty ||
       name.startsWith("javafx-")
     }
 
@@ -98,9 +109,7 @@ class GeneratedExamplesCompileTest extends AnyFlatSpec with should.Matchers with
 
   it should "use the ScalaFX version used for compiling generated code" in {
     val templateVersion   = templateValue(""""org\.scalafx"\s*%%\s*"scalafx"\s*%\s*"([^"]+)"""".r)
-    val classpathVersions = generatedProjectClasspath
-      .map(_.getName)
-      .collect { case s"scalafx_3-$version.jar" => version }
+    val classpathVersions = generatedProjectClasspath.flatMap(scalafxVersion)
 
     classpathVersions should be(Seq(templateVersion))
   }

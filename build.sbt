@@ -2,39 +2,24 @@
 
 name := "ScalaFX Ensemble"
 
-version := "27.0.0-R39"
+version := "27.0.0-R40-SNAPSHOT"
 
 organization := "org.scalafx"
 
-val scala2Version = "2.13.18"
-val scala3Version = "3.10.1"
-// To cross compile with Scala 2 and Scala 3
-crossScalaVersions := Seq(scala3Version, scala2Version)
-scalaVersion       := scala3Version
+scalaVersion := "3.10.1"
+
+val scalafxVersion = "27.0.0-R40-SNAPSHOT"
 
 libraryDependencies ++= Seq(
-  "org.scalafx" %% "scalafx" % "27.0.0-R39",
-  "org.scala-lang.modules" %% "scala-xml" % "2.5.0",
-  "org.scalatest" %% "scalatest" % "3.2.20" % "test"
+  "org.scalafx" %% "scalafx" % scalafxVersion,
+  // Wrappers for JavaFX incubator controls, CodeArea is used to display source code of examples
+  "org.scalafx" %% "scalafx-incubator" % scalafxVersion,
+  "org.scalatest" %% "scalatest" % "3.2.20" % "test",
+  // Scala 3 compiler is used in tests to verify that code generated for examples compiles
+  "org.scala-lang" %% "scala3-compiler" % scalaVersion.value % "test"
 )
 
-// Scala 3 compiler is used in tests to verify that code generated for examples compiles
-libraryDependencies ++= (
-  CrossVersion.partialVersion(scalaVersion.value) match {
-    case Some((3, _)) => Seq("org.scala-lang" %% "scala3-compiler" % scalaVersion.value % "test")
-    case _ => Seq.empty
-  }
-  )
-
-scalacOptions ++= Seq("-unchecked", "-deprecation")
-scalacOptions ++= (
-  CrossVersion.partialVersion(scalaVersion.value) match {
-    case Some((3, _)) =>
-      Seq("-explain", "-explain-types")
-    case _ =>
-      Seq("-Xlint", "-explaintypes", "-Xsource:3")
-  }
-)
+scalacOptions ++= Seq("-unchecked", "-deprecation", "-explain", "-explain-types")
 
 // Sources should also be copied to output, so the sample code, for the viewer,
 // can be loaded from the same file that is used to execute the example

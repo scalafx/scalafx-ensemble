@@ -116,7 +116,7 @@ class SBTProjectBuilderTest extends AnyFlatSpec with should.Matchers with Before
 
     val buildSbt = read(new File(projectDir, "build.sbt"))
     buildSbt should include regex """scalaVersion\s*:=\s*"3\.\d+\.\d+""""
-    buildSbt should include regex """"org\.scalafx"\s*%%\s*"scalafx"\s*%\s*"\d+\.\d+\.\d+-R\d+""""
+    buildSbt should include regex """"org\.scalafx"\s*%%\s*"scalafx"\s*%\s*"\d+\.\d+\.\d+-R\d+(-SNAPSHOT)?""""
     buildSbt should include("fork := true")
   }
 
